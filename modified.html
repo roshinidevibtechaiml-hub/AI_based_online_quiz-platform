@@ -1,0 +1,479 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>🎯 AI-Based Online Quiz Platform — Learn & Win (Fixed)</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent: #7b61ff;
+  --accent-2: #ff7bbf;
+  --glass: rgba(255,255,255,0.06);
+  --card: rgba(255,255,255,0.98);
+  --radius: 14px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#0b1020}
+body{display:flex;align-items:center;justify-content:center;padding:28px;background:radial-gradient(1200px 800px at 10% 10%, rgba(255,255,255,0.06), transparent 8%), linear-gradient(135deg,#1f4037 0%, #99f2c8 50%, #7b61ff 100%);}
+.container{width:100%;max-width:1180px;background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95));border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(20,30,60,0.12);display:grid;grid-template-columns:1fr 420px;gap:18px}
+.left{padding:18px}
+h1{margin:6px 0;font-size:30px;display:flex;align-items:center;gap:12px}
+.sub{color:#39414a;margin:8px 0 14px}
+.hero{width:100%;height:220px;border-radius:14px;object-fit:cover;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+.meta-row{display:flex;gap:12px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.chip{background:var(--glass);padding:8px 12px;border-radius:999px;font-weight:700;color:#222}
+.progress-wrap{display:flex;align-items:center;gap:12px;margin-top:14px}
+.progress-bar{height:12px;background:linear-gradient(90deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02));border-radius:12px;flex:1;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:12px;transition:width .45s cubic-bezier(.2,.9,.2,1)}
+.question-card{background:var(--card);border-radius:12px;padding:14px;margin-top:14px;box-shadow:0 14px 32px rgba(20,30,60,0.06)}
+.question-card h3{margin:0 0 12px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;padding:0;margin:0}
+.option{padding:14px;border-radius:12px;border:1px solid rgba(8,12,20,0.04);background:linear-gradient(180deg,#fff,#fbfcff);cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .16s}
+.option:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(8,12,20,0.06)}
+.option.selected{border:2px solid var(--accent);background:linear-gradient(180deg,#fff,#f3f2ff)}
+.option.correct{background:linear-gradient(90deg,#2ecc71,#27ae60);color:#fff}
+.option.wrong{background:linear-gradient(90deg,#ff7675,#e74c3c);color:#fff}
+.right{padding:18px;background:linear-gradient(180deg, rgba(121,85,255,0.03), rgba(255,123,190,0.02));border-radius:12px;display:flex;flex-direction:column;gap:12px;align-items:stretch;justify-content:flex-start}
+.login{width:100%;display:flex;gap:8px}
+input[type="text"],select{flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);font-size:15px}
+.btn{background:var(--accent);color:white;padding:10px 12px;border:0;border-radius:10px;cursor:pointer;font-weight:700}
+.btn.ghost{background:transparent;color:#222;border:1px solid rgba(0,0,0,0.06)}
+.leaderboard{width:100%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:10px}
+.lb-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.lb-item{display:flex;justify-content:space-between;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02)}
+.small{font-size:13px;color:#444}
+.footer-note{font-size:12px;color:#555;text-align:center;margin-top:8px}
+.controls{display:flex;gap:8px;margin-top:10px}
+.center-note{display:flex;align-items:center;gap:8px}
+.badge{padding:6px 8px;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;font-weight:800}
+/* responsive */
+@media (max-width:1000px){.container{grid-template-columns:1fr;padding:12px}.right{order:2}.left{order:1}.hero{height:160px}}
+/* subtle shine effect */
+.shimmer{position:relative;overflow:hidden}
+.shimmer:after{content:'';position:absolute;top:-40%;left:-30%;width:60%;height:200%;background:linear-gradient(120deg, rgba(255,255,255,0.06), rgba(255,255,255,0.12), rgba(255,255,255,0.06));transform:rotate(20deg);animation:shine 4s linear infinite}
+@keyframes shine{0%{left:-40%}50%{left:140%}100%{left:-40%}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="left">
+      <h1>🎯 AI-Based Online Quiz Platform <span class="small">— Learn faster, feel rewarded</span></h1>
+      <div class="sub">Micro-quizzes tailored to interests. Short (10 Q), immediate rewards, real-time leaderboard.</div>
+
+```
+  <div class="hero shimmer">Play a 10-question burst — short, focused & rewarding</div>
+
+  <div class="meta-row">
+    <div class="chip"><span class="badge">XP</span> <span id="xpVal">0</span></div>
+    <div class="chip small" id="streakChip">🔥 Streak: 0</div>
+    <div class="chip small" id="levelChip">Level: 1</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="small">Progress</div>
+    <div class="progress-bar" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="small" id="progressPct">0%</div>
+  </div>
+
+  <div class="question-card" id="questionCard">
+    <h3 id="qText">Choose a category to begin</h3>
+    <ul class="options" id="optionsList"></ul>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <div id="qFeedback" class="small"></div>
+      <div>
+        <button id="prevBtn" class="btn ghost" style="display:none">◀ Prev</button>
+        <button id="nextBtn" class="btn">Next ▶</button>
+        <button id="submitBtn" class="btn" style="display:none;background:linear-gradient(90deg,var(--accent),var(--accent-2))">✅ Submit</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="right">
+  <div style="width:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <input id="username" type="text" placeholder="Enter username"/>
+    <select id="interestSelect">
+      <option value="" disabled selected>Choose interest</option>
+      <option value="general">General</option>
+      <option value="science">Science</option>
+      <option value="history">History</option>
+      <option value="pop-culture">Pop Culture</option>
+      <option value="psychology">Psychology</option>
+    </select>
+    <button id="startBtn" class="btn">Start</button>
+  </div>
+
+  <div class="controls">
+    <button id="studyMode" class="btn ghost">📚 Study Mode</button>
+    <button id="randomBonus" class="btn">🎲 Bonus Q</button>
+  </div>
+
+  <div class="leaderboard" id="leaderboardWrap">
+    <h4>🏆 Leaderboard (Live)</h4>
+    <ul id="leaderboard" class="lb-list">
+      <li class="lb-item">No data yet</li>
+    </ul>
+  </div>
+</div>
+```
+
+  </div>
+
+<script>
+/*
+  Fixed prac.html — embedded question bank (50 questions)
+  NOTE: uploaded file path (for reference): /mnt/data/sample_question.json
+*/
+
+// Backend server URL (Node/Express quiz API)
+// We hard-code localhost:5000 so it always talks to your local server
+const backendUrl = 'http://localhost:5000';
+
+let quizData = [];
+let current = 0;
+let userAnswers = [];
+let xp = 0;
+let streak = 0;
+let level = 1;
+let username = '';
+let socket = null;
+
+/* ========== Embedded question bank (50 q) ========== */
+/* (kept same as before; trimmed comments for brevity) */
+const samplePools = {
+  "general": [
+    { "question":"How many continents are there in the world?", "options":["5","6","7","8"], "correctAnswer":"7", "explanation":"" },
+    { "question":"Which day comes after Friday?", "options":["Monday","Saturday","Sunday","Thursday"], "correctAnswer":"Saturday", "explanation":"" },
+    { "question":"How many minutes are there in an hour?", "options":["30","45","60","90"], "correctAnswer":"60", "explanation":"" },
+    { "question":"What is the capital of India?", "options":["Mumbai","Delhi","Chennai","Kolkata"], "correctAnswer":"Delhi", "explanation":"" },
+    { "question":"How many letters are in the English alphabet?", "options":["24","25","26","27"], "correctAnswer":"26", "explanation":"" },
+    { "question":"Which device is used to make calls?", "options":["Television","Phone","Laptop","Speaker"], "correctAnswer":"Phone", "explanation":"" },
+    { "question":"What is H2O commonly known as?", "options":["Salt","Sugar","Water","Air"], "correctAnswer":"Water", "explanation":"" },
+    { "question":"What shape has 3 sides?", "options":["Square","Triangle","Circle","Rectangle"], "correctAnswer":"Triangle", "explanation":"" },
+    { "question":"How many days are there in a year?", "options":["356","365","366","360"], "correctAnswer":"365", "explanation":"" },
+    { "question":"Which month has 28 or 29 days?", "options":["January","February","March","April"], "correctAnswer":"February", "explanation":"" }
+  ],
+  "science": [
+    { "question":"What gas do plants release during photosynthesis?", "options":["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"], "correctAnswer":"Oxygen", "explanation":"" },
+    { "question":"What is the chemical symbol for water?", "options":["O2","H2O","CO2","HO2"], "correctAnswer":"H2O", "explanation":"" },
+    { "question":"Which planet is the largest in our solar system?", "options":["Mars","Earth","Jupiter","Saturn"], "correctAnswer":"Jupiter", "explanation":"" },
+    { "question":"Which part of the human body pumps blood?", "options":["Lungs","Heart","Brain","Kidneys"], "correctAnswer":"Heart", "explanation":"" },
+    { "question":"What force keeps us on the ground?", "options":["Magnetism","Gravity","Friction","Pressure"], "correctAnswer":"Gravity", "explanation":"" },
+    { "question":"Which organ helps us breathe?", "options":["Heart","Liver","Lungs","Kidneys"], "correctAnswer":"Lungs", "explanation":"" },
+    { "question":"The earth revolves around the ____?", "options":["Moon","Mars","Sun","Venus"], "correctAnswer":"Sun", "explanation":"" },
+    { "question":"Which vitamin do we get from sunlight?", "options":["Vitamin A","Vitamin B","Vitamin C","Vitamin D"], "correctAnswer":"Vitamin D", "explanation":"" },
+    { "question":"How many bones are in the adult human body?", "options":["50","106","206","306"], "correctAnswer":"206", "explanation":"" },
+    { "question":"What is the hardest natural substance on Earth?", "options":["Gold","Iron","Diamond","Silver"], "correctAnswer":"Diamond", "explanation":"" }
+  ],
+  "history": [
+    { "question":"Who was the first President of the United States?", "options":["Abraham Lincoln","John Adams","George Washington","Thomas Jefferson"], "correctAnswer":"George Washington", "explanation":"" },
+    { "question":"In which country did the Industrial Revolution begin?", "options":["USA","Germany","Britain","France"], "correctAnswer":"Britain", "explanation":"" },
+    { "question":"Who discovered America?", "options":["Christopher Columbus","Magellan","Vasco da Gama","James Cook"], "correctAnswer":"Christopher Columbus", "explanation":"" },
+    { "question":"The Great Wall is located in which country?", "options":["Japan","China","India","Russia"], "correctAnswer":"China", "explanation":"" },
+    { "question":"Who was known as the 'Father of India'?", "options":["Jawaharlal Nehru","B. R. Ambedkar","Mahatma Gandhi","Subhash Chandra Bose"], "correctAnswer":"Mahatma Gandhi", "explanation":"" },
+    { "question":"Which war ended in 1945?", "options":["World War I","Cold War","World War II","Vietnam War"], "correctAnswer":"World War II", "explanation":"" },
+    { "question":"Where were the pyramids built?", "options":["Mexico","India","Egypt","Greece"], "correctAnswer":"Egypt", "explanation":"" },
+    { "question":"Who invented the telephone?", "options":["Edison","Graham Bell","Tesla","Newton"], "correctAnswer":"Graham Bell", "explanation":"" },
+    { "question":"Which empire built the Taj Mahal?", "options":["British Empire","Roman Empire","Ottoman Empire","Mughal Empire"], "correctAnswer":"Mughal Empire", "explanation":"" },
+    { "question":"Which city was the capital of the Roman Empire?", "options":["Rome","Athens","Sparta","Paris"], "correctAnswer":"Rome", "explanation":"" }
+  ],
+  "pop-culture": [
+    { "question":"Which movie features Iron Man?", "options":["Avatar","Titanic","Avengers","Inception"], "correctAnswer":"Avengers", "explanation":"" },
+    { "question":"Which artist sang 'Shape of You'?", "options":["Ed Sheeran","Ariana Grande","Drake","Justin Bieber"], "correctAnswer":"Ed Sheeran", "explanation":"" },
+    { "question":"What is the name of Harry Potter’s school?", "options":["Hogwarts","Narnia","Ravenwood","Starfleet Academy"], "correctAnswer":"Hogwarts", "explanation":"" },
+    { "question":"Which superhero is known as the Dark Knight?", "options":["Superman","Batman","Iron Man","Thor"], "correctAnswer":"Batman", "explanation":"" },
+    { "question":"Which company created the iPhone?", "options":["Samsung","Apple","Google","Nokia"], "correctAnswer":"Apple", "explanation":"" },
+    { "question":"Which game is known for the phrase 'Winner Winner Chicken Dinner'?", "options":["Fortnite","PUBG","Minecraft","Free Fire"], "correctAnswer":"PUBG", "explanation":"" },
+    { "question":"Who is the creator of Facebook?", "options":["Bill Gates","Mark Zuckerberg","Elon Musk","Larry Page"], "correctAnswer":"Mark Zuckerberg", "explanation":"" },
+    { "question":"Which movie series features a character named Jack Sparrow?", "options":["Harry Potter","Pirates of the Caribbean","Star Wars","Jurassic Park"], "correctAnswer":"Pirates of the Caribbean", "explanation":"" },
+    { "question":"Which K-pop group released 'Dynamite'?", "options":["EXO","BTS","Blackpink","Twice"], "correctAnswer":"BTS", "explanation":"" },
+    { "question":"Which platform is known for short videos?", "options":["Facebook","LinkedIn","TikTok","Twitter"], "correctAnswer":"TikTok", "explanation":"" }
+  ],
+  "psychology": [
+    { "question":"Which part of the brain is responsible for memory?", "options":["Cerebellum","Hippocampus","Medulla","Pons"], "correctAnswer":"Hippocampus", "explanation":"" },
+    { "question":"What is the study of the human mind called?", "options":["Biology","Sociology","Psychology","Neurology"], "correctAnswer":"Psychology", "explanation":"" },
+    { "question":"A phobia is a type of ___?", "options":["Food","Fear","Disease","Language"], "correctAnswer":"Fear", "explanation":"" },
+    { "question":"Who is known as the father of psychoanalysis?", "options":["Freud","Skinner","Pavlov","Jung"], "correctAnswer":"Freud", "explanation":"" },
+    { "question":"What is the term for learning by imitation?", "options":["Classical conditioning","Modeling","Reflex","Stimulus"], "correctAnswer":"Modeling", "explanation":"" },
+    { "question":"What emotion is opposite of happiness?", "options":["Anger","Fear","Sadness","Surprise"], "correctAnswer":"Sadness", "explanation":"" },
+    { "question":"What is the ability to understand others’ feelings?", "options":["Selfishness","Empathy","Aggression","Memory"], "correctAnswer":"Empathy", "explanation":"" },
+    { "question":"Which part of the brain controls balance?", "options":["Cerebellum","Cortex","Thalamus","Cerebrum"], "correctAnswer":"Cerebellum", "explanation":"" },
+    { "question":"What is the scientific study of behavior?", "options":["Botany","Psychology","Physics","Economics"], "correctAnswer":"Psychology", "explanation":"" },
+    { "question":"Which psychologist is known for the dog salivation experiment?", "options":["Pavlov","Maslow","Freud","Skinner"], "correctAnswer":"Pavlov", "explanation":"" }
+  ]
+};
+
+/* DOM refs */
+const startBtn = document.getElementById('startBtn');
+const usernameInput = document.getElementById('username');
+const interestSelect = document.getElementById('interestSelect');
+const qText = document.getElementById('qText');
+const optionsList = document.getElementById('optionsList');
+const progressFill = document.getElementById('progressFill');
+const progressPct = document.getElementById('progressPct');
+const qFeedback = document.getElementById('qFeedback');
+const xpVal = document.getElementById('xpVal');
+const streakChip = document.getElementById('streakChip');
+const levelChip = document.getElementById('levelChip');
+const leaderboardEl = document.getElementById('leaderboard');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const submitBtn = document.getElementById('submitBtn');
+const studyModeBtn = document.getElementById('studyMode');
+const randomBonusBtn = document.getElementById('randomBonus');
+
+/* UTIL: safe log */
+function slog(...args){ console.log('[prac]','->',...args); }
+
+// Light-gray placeholder effect for the interest dropdown
+function refreshInterestPlaceholderColor(){
+  if(!interestSelect.value){
+    interestSelect.style.color = '#999';
+  } else {
+    interestSelect.style.color = '#000';
+  }
+}
+refreshInterestPlaceholderColor();
+interestSelect.addEventListener('change', refreshInterestPlaceholderColor);
+
+/* Update progress uses current+1 to show completed proportion */
+function updateProgress(){
+  const len = quizData.length || 1;
+  const pct = quizData.length ? Math.round(((current+1) / len) * 100) : 0;
+  progressFill.style.width = pct + '%';
+  progressPct.textContent = pct + '%';
+}
+
+/* Render question */
+function renderQuestion(i){
+  if(!quizData || !quizData[i]) {
+    slog('renderQuestion: invalid index', i, quizData.length);
+    qText.textContent = 'No question available';
+    optionsList.innerHTML = '';
+    return;
+  }
+  const q = quizData[i];
+  qText.textContent = `Q${i+1}. ${q.question}`;
+  optionsList.innerHTML = '';
+  q.options.forEach(opt => {
+    const li = document.createElement('li');
+    li.className = 'option';
+    li.textContent = opt;
+    li.dataset.opt = opt;
+    li.addEventListener('click', () => handleSelect(i, opt, li));
+    if(userAnswers[i] && userAnswers[i] === opt) li.classList.add('selected');
+    optionsList.appendChild(li);
+  });
+  prevBtn.style.display = i === 0 ? 'none' : 'inline-block';
+  nextBtn.style.display = i === quizData.length - 1 ? 'none' : 'inline-block';
+  submitBtn.style.display = i === quizData.length - 1 ? 'inline-block' : 'none';
+  qFeedback.textContent = '';
+  hideExplanation();
+  if(studyModeBtn.dataset.on === '1') showExplanation(i);
+  updateProgress();
+}
+
+/* Selection */
+function handleSelect(questionIndex, opt, liEl){
+  optionsList.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+  liEl.classList.add('selected');
+  userAnswers[questionIndex] = opt;
+  qFeedback.textContent = `Selected: ${opt}`;
+  giveXP(2);
+  setTimeout(()=> {
+    const q = quizData[questionIndex];
+    const all = optionsList.querySelectorAll('.option');
+    all.forEach(el=>{
+      if(el.dataset.opt === q.correctAnswer) el.classList.add('correct');
+      else if(el.dataset.opt === opt) el.classList.add(el.dataset.opt===q.correctAnswer? 'correct':'wrong');
+    });
+    if(opt === q.correctAnswer){ giveXP(8); streak +=1; showConfetti(); }
+    else { streak = 0; }
+    streakChip.textContent = `🔥 Streak: ${streak}`;
+  }, 450);
+}
+
+function showConfetti(){ try { confetti({ particleCount: 60, spread: 50, origin: { y: 0.4 } }); } catch(e){/*ignore*/} }
+
+function giveXP(amount){ xp += amount; xpVal.textContent = xp; const newLevel = Math.floor(xp/100)+1; if(newLevel>level){ level = newLevel; levelChip.textContent = `Level: ${level}`; showConfetti(); setTimeout(()=>alert(`Level up! You're now level ${level}`),200); } }
+
+/* Pick and shuffle */
+function pickQuestionsForCategory(catKey, limit=10){
+  const pool = samplePools[catKey] || samplePools[catKey.toLowerCase()] || [];
+  if(!Array.isArray(pool) || pool.length === 0){
+    slog('pickQuestionsForCategory: pool empty for', catKey);
+    return [];
+  }
+  const shuffled = pool.slice();
+  for(let i = shuffled.length -1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled.slice(0, Math.min(limit, shuffled.length));
+}
+
+/* Load quiz (embedded) */
+async function loadQuiz(){
+  const interest = interestSelect.value || 'general';
+  slog('loadQuiz start', interest);
+  const key = interest;
+  quizData = pickQuestionsForCategory(key, 10);
+  if(!quizData || quizData.length === 0){
+    slog('No questions found for category', key, 'falling back to general');
+    quizData = pickQuestionsForCategory('general', 10);
+  }
+  // normalize
+  quizData = quizData.map(q => ({
+    question: q.question || '',
+    options: q.options || [],
+    correctAnswer: q.correctAnswer || q.answer || '',
+    explanation: q.explanation || ''
+  }));
+  userAnswers = new Array(quizData.length).fill(null);
+  current = 0;
+  slog('loaded quiz with', quizData.length, 'questions');
+  renderQuestion(current);
+  updateProgress();
+}
+
+/* Event handlers */
+startBtn.addEventListener('click', async ()=>{
+  username = usernameInput.value.trim() || 'Guest';
+  startBtn.disabled = true;
+  startBtn.textContent = 'Loading...';
+  try {
+    await loadQuiz();
+    startBtn.textContent = 'Started';
+  } catch (e) {
+    console.error('Error loading quiz', e);
+    alert('Failed to load quiz. See console for details.');
+    startBtn.textContent = 'Start';
+    startBtn.disabled = false;
+  }
+  initSocket();
+});
+
+prevBtn.addEventListener('click', ()=>{ if(current>0){ current--; renderQuestion(current); } });
+nextBtn.addEventListener('click', ()=>{ if(current<quizData.length-1){ current++; renderQuestion(current); } });
+
+submitBtn.addEventListener('click', async ()=>{
+  let score = 0;
+  quizData.forEach((q,i)=>{ if(userAnswers[i] && userAnswers[i]===q.correctAnswer) score++; });
+  const wasPerfect = score===quizData.length;
+  const xpEarn = score*10 + (wasPerfect?20:0);
+  giveXP(xpEarn);
+  if(score >= Math.ceil(quizData.length/2)) streak +=1; else streak = 0;
+  streakChip.textContent = `🔥 Streak: ${streak}`;
+
+  // Build per-question answer details so they can be stored in MongoDB
+  const answers = quizData.map((q,i)=>({
+    question: q.question,
+    options: q.options,
+    correctAnswer: q.correctAnswer,
+    selectedAnswer: userAnswers[i] || null
+  }));
+
+  slog('Submitting score', { username, score, maxScore: quizData.length, interest: interestSelect.value, answersCount: answers.length });
+
+  try{
+    // attempt to post to backend if available
+    const res = await fetch(`${backendUrl}/api/submit`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ username, score, maxScore: quizData.length, interest: interestSelect.value, answers })
+    });
+    if(!res.ok) {
+      slog('submit response not ok', res.status);
+    } else {
+      const r = await res.json();
+      slog('submit result', r);
+    }
+  }catch(e){
+    slog('failed to submit score (backend unreachable?)', e);
+  }
+
+  alert(`You scored ${score}/${quizData.length}. XP +${xpEarn}`);
+});
+
+studyModeBtn.addEventListener('click', ()=>{
+  const show = studyModeBtn.dataset.on !== '1';
+  studyModeBtn.dataset.on = show? '1':'0';
+  studyModeBtn.textContent = show? 'Study: ON' : '📚 Study Mode';
+  if(show) showExplanation(current); else hideExplanation();
+});
+
+function showExplanation(i){
+  hideExplanation();
+  const q = quizData[i];
+  const div = document.createElement('div');
+  div.id = 'explainBox';
+  div.style.marginTop='12px';
+  div.style.padding='12px';
+  div.style.borderRadius='10px';
+  div.style.background='rgba(250,250,255,0.9)';
+  div.innerHTML = `<strong>Explanation:</strong> ${q.explanation || 'No explanation provided.'}`;
+  document.getElementById('questionCard').appendChild(div);
+}
+function hideExplanation(){ const ex = document.getElementById('explainBox'); if(ex) ex.remove(); }
+
+randomBonusBtn.addEventListener('click', ()=>{
+  const poolKey = interestSelect.value || 'general';
+  const pool = samplePools[poolKey] && samplePools[poolKey].length ? samplePools[poolKey] : samplePools['general'];
+  const q = pool[Math.floor(Math.random()*pool.length)];
+  if(q){
+    quizData.splice(current+1,0,q);
+    userAnswers.splice(current+1,0,null);
+    alert('Bonus question added!');
+  } else {
+    alert('No bonus question available.');
+  }
+});
+
+/* Socket init (optional) */
+function initSocket(){
+  // attempt to load socket.io client from backend if available
+  if(window.io) {
+    try {
+      socket = io(backendUrl);
+      socket.on('connect', ()=> slog('ws connected'));
+      socket.on('leaderboard:update', (lb) => renderLeaderboard(lb));
+    } catch(e) { slog('socket io load failed', e); }
+    return;
+  }
+  const s = document.createElement('script');
+  s.src = backendUrl + '/socket.io/socket.io.js';
+  s.onload = ()=>{ try { socket = io(backendUrl); socket.on('leaderboard:update', (lb)=>renderLeaderboard(lb)); slog('socket loaded'); } catch(e){ slog('socket load error', e); } };
+  s.onerror = ()=> slog('socket.io client not available at', backendUrl);
+  document.body.appendChild(s);
+}
+
+/* Leaderboard render */
+function renderLeaderboard(list){
+  leaderboardEl.innerHTML = '';
+  if(!list || list.length===0){ leaderboardEl.innerHTML = '<li class="lb-item">No data yet</li>'; return; }
+  list.forEach(item=>{
+    const li = document.createElement('li');
+    li.className='lb-item';
+    li.innerHTML = `<span>${escapeHtml(item.username)}</span><strong>${item.score}/${item.maxScore}</strong>`;
+    leaderboardEl.appendChild(li);
+  });
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, (m)=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;', "'":'&#39;'}[m])); }
+
+/* Expose debug helpers */
+window._dq = { loadQuiz, quizData, samplePools, slog };
+
+/* Quick self-check: if page loaded without start, show console tip */
+slog('prac.html loaded. If things fail, open DevTools -> Console and paste output here.');
+
+</script>
+
+</body>
+</html>

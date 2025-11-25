@@ -1,0 +1,562 @@
+{
+  "General": [
+    {
+      "question": "How many continents are there in the world?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": "7",
+      "category": "General"
+    },
+    {
+      "question": "Which day comes after Friday?",
+      "options": [
+        "Monday",
+        "Saturday",
+        "Sunday",
+        "Thursday"
+      ],
+      "answer": "Saturday",
+      "category": "General"
+    },
+    {
+      "question": "How many minutes are there in an hour?",
+      "options": [
+        "30",
+        "45",
+        "60",
+        "90"
+      ],
+      "answer": "60",
+      "category": "General"
+    },
+    {
+      "question": "What is the capital of India?",
+      "options": [
+        "Mumbai",
+        "Delhi",
+        "Chennai",
+        "Kolkata"
+      ],
+      "answer": "Delhi",
+      "category": "General"
+    },
+    {
+      "question": "How many letters are in the English alphabet?",
+      "options": [
+        "24",
+        "25",
+        "26",
+        "27"
+      ],
+      "answer": "26",
+      "category": "General"
+    },
+    {
+      "question": "Which device is used to make calls?",
+      "options": [
+        "Television",
+        "Phone",
+        "Laptop",
+        "Speaker"
+      ],
+      "answer": "Phone",
+      "category": "General"
+    },
+    {
+      "question": "What is H2O commonly known as?",
+      "options": [
+        "Salt",
+        "Sugar",
+        "Water",
+        "Air"
+      ],
+      "answer": "Water",
+      "category": "General"
+    },
+    {
+      "question": "What shape has 3 sides?",
+      "options": [
+        "Square",
+        "Triangle",
+        "Circle",
+        "Rectangle"
+      ],
+      "answer": "Triangle",
+      "category": "General"
+    },
+    {
+      "question": "How many days are there in a year?",
+      "options": [
+        "356",
+        "365",
+        "366",
+        "360"
+      ],
+      "answer": "365",
+      "category": "General"
+    },
+    {
+      "question": "Which month has 28 or 29 days?",
+      "options": [
+        "January",
+        "February",
+        "March",
+        "April"
+      ],
+      "answer": "February",
+      "category": "General"
+    }
+  ],
+  "Science": [
+    {
+      "question": "What gas do plants release during photosynthesis?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "answer": "Oxygen",
+      "category": "Science"
+    },
+    {
+      "question": "What is the chemical symbol for water?",
+      "options": [
+        "O2",
+        "H2O",
+        "CO2",
+        "HO2"
+      ],
+      "answer": "H2O",
+      "category": "Science"
+    },
+    {
+      "question": "Which planet is the largest in our solar system?",
+      "options": [
+        "Mars",
+        "Earth",
+        "Jupiter",
+        "Saturn"
+      ],
+      "answer": "Jupiter",
+      "category": "Science"
+    },
+    {
+      "question": "Which part of the human body pumps blood?",
+      "options": [
+        "Lungs",
+        "Heart",
+        "Brain",
+        "Kidneys"
+      ],
+      "answer": "Heart",
+      "category": "Science"
+    },
+    {
+      "question": "What force keeps us on the ground?",
+      "options": [
+        "Magnetism",
+        "Gravity",
+        "Friction",
+        "Pressure"
+      ],
+      "answer": "Gravity",
+      "category": "Science"
+    },
+    {
+      "question": "Which organ helps us breathe?",
+      "options": [
+        "Heart",
+        "Liver",
+        "Lungs",
+        "Kidneys"
+      ],
+      "answer": "Lungs",
+      "category": "Science"
+    },
+    {
+      "question": "The earth revolves around the ____?",
+      "options": [
+        "Moon",
+        "Mars",
+        "Sun",
+        "Venus"
+      ],
+      "answer": "Sun",
+      "category": "Science"
+    },
+    {
+      "question": "Which vitamin do we get from sunlight?",
+      "options": [
+        "Vitamin A",
+        "Vitamin B",
+        "Vitamin C",
+        "Vitamin D"
+      ],
+      "answer": "Vitamin D",
+      "category": "Science"
+    },
+    {
+      "question": "How many bones are in the adult human body?",
+      "options": [
+        "50",
+        "106",
+        "206",
+        "306"
+      ],
+      "answer": "206",
+      "category": "Science"
+    },
+    {
+      "question": "What is the hardest natural substance on Earth?",
+      "options": [
+        "Gold",
+        "Iron",
+        "Diamond",
+        "Silver"
+      ],
+      "answer": "Diamond",
+      "category": "Science"
+    }
+  ],
+  "History": [
+    {
+      "question": "Who was the first President of the United States?",
+      "options": [
+        "Abraham Lincoln",
+        "John Adams",
+        "George Washington",
+        "Thomas Jefferson"
+      ],
+      "answer": "George Washington",
+      "category": "History"
+    },
+    {
+      "question": "In which country did the ancient pyramids originate?",
+      "options": [
+        "India",
+        "China",
+        "Egypt",
+        "Mexico"
+      ],
+      "answer": "Egypt",
+      "category": "History"
+    },
+    {
+      "question": "Who discovered America in 1492?",
+      "options": [
+        "Christopher Columbus",
+        "Magellan",
+        "Vasco da Gama",
+        "James Cook"
+      ],
+      "answer": "Christopher Columbus",
+      "category": "History"
+    },
+    {
+      "question": "The Great Wall is located in which country?",
+      "options": [
+        "Japan",
+        "China",
+        "India",
+        "Russia"
+      ],
+      "answer": "China",
+      "category": "History"
+    },
+    {
+      "question": "Who was known as the 'Father of India'?",
+      "options": [
+        "Jawaharlal Nehru",
+        "B. R. Ambedkar",
+        "Mahatma Gandhi",
+        "Subhash Chandra Bose"
+      ],
+      "answer": "Mahatma Gandhi",
+      "category": "History"
+    },
+    {
+      "question": "Which war ended in 1945?",
+      "options": [
+        "World War I",
+        "Cold War",
+        "World War II",
+        "Vietnam War"
+      ],
+      "answer": "World War II",
+      "category": "History"
+    },
+    {
+      "question": "Where were the pyramids built?",
+      "options": [
+        "Mexico",
+        "India",
+        "Egypt",
+        "Greece"
+      ],
+      "answer": "Egypt",
+      "category": "History"
+    },
+    {
+      "question": "Who invented the telephone?",
+      "options": [
+        "Edison",
+        "Graham Bell",
+        "Tesla",
+        "Newton"
+      ],
+      "answer": "Graham Bell",
+      "category": "History"
+    },
+    {
+      "question": "Which empire built the Taj Mahal?",
+      "options": [
+        "British Empire",
+        "Roman Empire",
+        "Ottoman Empire",
+        "Mughal Empire"
+      ],
+      "answer": "Mughal Empire",
+      "category": "History"
+    },
+    {
+      "question": "Where did the ancient Olympic Games originate?",
+      "options": [
+        "Greece",
+        "India",
+        "Egypt",
+        "China"
+      ],
+      "answer": "Greece",
+      "category": "History"
+    }
+  ],
+  "Pop Culture": [
+    {
+      "question": "Which movie features Iron Man?",
+      "options": [
+        "Avatar",
+        "Titanic",
+        "Avengers",
+        "Inception"
+      ],
+      "answer": "Avengers",
+      "category": "Pop Culture"
+    },
+    {
+      "question": "Which artist sang 'Shape of You'?",
+      "options": [
+        "Ed Sheeran",
+        "Ariana Grande",
+        "Drake",
+        "Justin Bieber"
+      ],
+      "answer": "Ed Sheeran",
+      "category": "Pop Culture"
+    },
+    {
+      "question": "What is the name of Harry Potter\u2019s school?",
+      "options": [
+        "Hogwarts",
+        "Narnia",
+        "Ravenwood",
+        "Starfleet Academy"
+      ],
+      "answer": "Hogwarts",
+      "category": "Pop Culture"
+    },
+    {
+      "question": "Which superhero is known as the Dark Knight?",
+      "options": [
+        "Superman",
+        "Batman",
+        "Iron Man",
+        "Thor"
+      ],
+      "answer": "Batman",
+      "category": "Pop Culture"
+    },
+    {
+      "question": "Which company created the iPhone?",
+      "options": [
+        "Samsung",
+        "Apple",
+        "Google",
+        "Nokia"
+      ],
+      "answer": "Apple",
+      "category": "Pop Culture"
+    },
+    {
+      "question": "Which game is known for the phrase 'Winner Winner Chicken Dinner'?",
+      "options": [
+        "Fortnite",
+        "PUBG",
+        "Minecraft",
+        "Free Fire"
+      ],
+      "answer": "PUBG",
+      "category": "Pop Culture"
+    },
+    {
+      "question": "Who is the creator of Facebook?",
+      "options": [
+        "Bill Gates",
+        "Mark Zuckerberg",
+        "Elon Musk",
+        "Larry Page"
+      ],
+      "answer": "Mark Zuckerberg",
+      "category": "Pop Culture"
+    },
+    {
+      "question": "Which movie series features a character named Jack Sparrow?",
+      "options": [
+        "Harry Potter",
+        "Pirates of the Caribbean",
+        "Star Wars",
+        "Jurassic Park"
+      ],
+      "answer": "Pirates of the Caribbean",
+      "category": "Pop Culture"
+    },
+    {
+      "question": "Which K-pop group released 'Dynamite'?",
+      "options": [
+        "EXO",
+        "BTS",
+        "Blackpink",
+        "Twice"
+      ],
+      "answer": "BTS",
+      "category": "Pop Culture"
+    },
+    {
+      "question": "Which platform is known for short videos?",
+      "options": [
+        "Facebook",
+        "LinkedIn",
+        "TikTok",
+        "Twitter"
+      ],
+      "answer": "TikTok",
+      "category": "Pop Culture"
+    }
+  ],
+  "Psychology": [
+    {
+      "question": "What is the study of the mind and behavior called?",
+      "options": [
+        "Psychology",
+        "Sociology",
+        "Biology",
+        "Anthropology"
+      ],
+      "answer": "Psychology",
+      "category": "Psychology"
+    },
+    {
+      "question": "Which part of the brain controls memory?",
+      "options": [
+        "Cerebellum",
+        "Hippocampus",
+        "Medulla",
+        "Pons"
+      ],
+      "answer": "Hippocampus",
+      "category": "Psychology"
+    },
+    {
+      "question": "What chemical is linked to happiness?",
+      "options": [
+        "Serotonin",
+        "Histamine",
+        "Dopamine",
+        "Insulin"
+      ],
+      "answer": "Serotonin",
+      "category": "Psychology"
+    },
+    {
+      "question": "What is the ability to understand others\u2019 feelings called?",
+      "options": [
+        "Empathy",
+        "Sympathy",
+        "Apathy",
+        "Anxiety"
+      ],
+      "answer": "Empathy",
+      "category": "Psychology"
+    },
+    {
+      "question": "Which part of the brain controls balance?",
+      "options": [
+        "Cerebellum",
+        "Cortex",
+        "Thalamus",
+        "Cerebrum"
+      ],
+      "answer": "Cerebellum",
+      "category": "Psychology"
+    },
+    {
+      "question": "What is the scientific study of behavior?",
+      "options": [
+        "Botany",
+        "Psychology",
+        "Physics",
+        "Economics"
+      ],
+      "answer": "Psychology",
+      "category": "Psychology"
+    },
+    {
+      "question": "Which psychologist is known for the dog salivation experiment?",
+      "options": [
+        "Pavlov",
+        "Maslow",
+        "Freud",
+        "Skinner"
+      ],
+      "answer": "Pavlov",
+      "category": "Psychology"
+    },
+    {
+      "question": "Who developed the theory of the unconscious mind?",
+      "options": [
+        "Freud",
+        "Jung",
+        "Adler",
+        "Maslow"
+      ],
+      "answer": "Freud",
+      "category": "Psychology"
+    },
+    {
+      "question": "Which psychologist proposed the hierarchy of needs?",
+      "options": [
+        "Skinner",
+        "Maslow",
+        "Freud",
+        "Jung"
+      ],
+      "answer": "Maslow",
+      "category": "Psychology"
+    },
+    {
+      "question": "Which method studies behavior through controlled experiments?",
+      "options": [
+        "Case Study",
+        "Survey",
+        "Experimental Method",
+        "Interview"
+      ],
+      "answer": "Experimental Method",
+      "category": "Psychology"
+    }
+  ]
+}
